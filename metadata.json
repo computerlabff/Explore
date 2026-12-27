@@ -1,0 +1,6 @@
+{
+  "name": "explorar",
+  "description": "A 2D canyon stunt bike racing game with loops, flips, Firebase sign-in, and leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
