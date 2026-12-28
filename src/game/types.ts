@@ -60,7 +60,7 @@ export interface TrackData {
   id: string;
   index: number;
   name: string;
-  difficulty: 'Easy' | 'Medium' | 'Hard' | 'Expert';
+  difficulty: 'Easy' | 'Easy+' | 'Medium' | 'Hard' | 'Expert';
   biome: BiomeId;
   description: string;
   parTimes: [number, number, number]; // [1-star, 2-star, 3-star] in seconds

@@ -50,7 +50,7 @@ const INITIAL_HUD: HudSnapshot = {
   calloutKey: 0,
 };
 
-const DEFAULT_TRACK_ID = 'broken-halo';
+const DEFAULT_TRACK_ID = 'level-1';
 
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -415,7 +415,7 @@ export default function App() {
                 onClick={() => setTracksOpen(true)}
                 className="hover:text-[#F5C431] transition-colors whitespace-nowrap shrink-0"
               >
-                Tracks
+                Levels
               </button>
               <button
                 type="button"
@@ -517,7 +517,7 @@ export default function App() {
                   className="flex items-center gap-2 rounded-full bg-[#2B1712]/72 border border-[#F5C431]/40 px-6 py-3.5 text-sm font-semibold text-[#FFF8EC] backdrop-blur-md hover:bg-[#2B1712]/90 transition-colors whitespace-nowrap shrink-0"
                 >
                   <Map className="h-4 w-4 text-[#F5C431]" />
-                  <span>Tracks</span>
+                  <span>Levels</span>
                 </button>
               ) : (
                 <button
@@ -544,7 +544,7 @@ export default function App() {
 
             <div className="flex items-center gap-4 md:hidden">
               <button type="button" onClick={() => setTracksOpen(true)} className="hover:text-[#F5C431] transition-colors">
-                Tracks
+                Levels
               </button>
               <button type="button" onClick={() => setLeaderboardOpen(true)} className="hover:text-[#F5C431] transition-colors">
                 Leaderboard
@@ -604,7 +604,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleRestart}
-                aria-label="Restart track"
+                aria-label="Restart level"
                 className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2B1712]/50 border border-[#F5C431]/40 text-[#FFF8EC] backdrop-blur-sm hover:bg-[#2B1712]/78 transition-colors"
               >
                 <RotateCcw className="h-4.5 w-4.5" />
@@ -709,7 +709,7 @@ export default function App() {
                   className="flex items-center justify-center gap-1.5 rounded-xl bg-black/25 py-2.5 text-xs font-semibold text-[#E5C9B0] hover:text-white hover:bg-white/10 transition-colors"
                 >
                   <Map className="h-3.5 w-3.5" />
-                  <span>Tracks</span>
+                  <span>Levels</span>
                 </button>
                 <button
                   type="button"
@@ -752,7 +752,7 @@ export default function App() {
                 onClick={() => setTracksOpen(true)}
                 className="rounded-xl bg-white/10 py-2 text-xs font-semibold text-[#E5C9B0] hover:bg-white/18 hover:text-white transition-colors"
               >
-                Choose Track
+                Choose Level
               </button>
             </div>
           </div>
@@ -777,7 +777,7 @@ export default function App() {
             </div>
 
             <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight">
-              Track Complete
+              Level Complete
             </h2>
             <p className="mt-1 text-sm text-[#D7B69B]">
               {currentTrackMeta.name}
@@ -812,7 +812,7 @@ export default function App() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5C431] py-2.5 text-sm font-bold text-[#231410] hover:bg-[#FFD355] transition-colors"
               >
                 <Play className="h-4 w-4 fill-current" />
-                <span>Next Track</span>
+                <span>{currentTrackMeta.index < TRACK_LIST.length ? `Next: Level ${currentTrackMeta.index + 1}` : 'Replay from Level 1'}</span>
               </button>
               <div className="grid grid-cols-2 gap-2.5">
                 <button

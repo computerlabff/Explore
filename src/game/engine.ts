@@ -616,31 +616,31 @@ export class ExplorarGameEngine {
         this.omega += diff * 28 * dt;
       }
 
-      // Centripetal loop-de-loop grip so riding upside-down feels awesome!
+      // Centripetal loop-de-loop grip so riding upside-down feels smooth and never stalls
       if (seg.isLoop || seg.ny < 0.35) {
         const speed = Math.hypot(this.vx, this.vy);
-        if (speed > 175) {
-          const grip = input.gas ? 620 : 340;
+        if (speed > 140) {
+          const grip = input.gas ? 760 : 380;
           this.vx -= seg.nx * grip * dt;
           this.vy -= seg.ny * grip * dt;
         }
-        // Subtle boost inside loops while holding gas so players rarely stall at the apex
-        if (input.gas && speed < 690 && seg.isLoop) {
-          this.vx += seg.tx * 520 * dt;
-          this.vy += seg.ty * 520 * dt;
+        // Helpful speed assist inside loops while holding gas so players glide cleanly around
+        if (input.gas && speed < 720 && seg.isLoop) {
+          this.vx += seg.tx * 700 * dt;
+          this.vy += seg.ty * 700 * dt;
         }
       }
     }
 
-    // Check head/helmet collision for authentic crash feedback
+    // Forgiving head/helmet collision so gentle bump landings never kill your run unfairly
     if (!safeMode && this.phase === 'PLAYING') {
       const headX = this.x + sin * 39 - cos * 3;
       const headY = this.y - cos * 39 - sin * 3;
-      const headSeg = this.findClosestSegment(headX, headY, 16, true);
+      const headSeg = this.findClosestSegment(headX, headY, 13, true);
       if (headSeg) {
         const relDot = (headX - headSeg.ax) * headSeg.nx + (headY - headSeg.ay) * headSeg.ny;
         const velInto = this.vx * headSeg.nx + this.vy * headSeg.ny;
-        if (relDot < 13 && relDot > -12 && velInto < -80) {
+        if (relDot < 10 && relDot > -9 && velInto < -185) {
           this.triggerCrash();
         }
       }
@@ -758,12 +758,12 @@ export class ExplorarGameEngine {
         if (seg.chainOrder > this.loopMaxOrder) {
           this.loopMaxOrder = seg.chainOrder;
         }
-        if (this.loopMaxOrder >= total * 0.9) {
+        if (this.loopMaxOrder >= total * 0.88) {
           this.completedLoopIds.add(seg.chainId);
           this.activeLoopChainId = null;
           this.loopMaxOrder = 0;
         }
-      } else if (!this.completedLoopIds.has(seg.chainId) && seg.chainOrder < 16 && this.vx > 120) {
+      } else if (!this.completedLoopIds.has(seg.chainId) && seg.chainOrder < 18 && this.vx > 90) {
         this.activeLoopChainId = seg.chainId;
         this.loopMaxOrder = seg.chainOrder;
       }
@@ -787,37 +787,37 @@ export class ExplorarGameEngine {
     const vwy = this.vy + this.omega * rx;
     const vn = vwx * seg.nx + vwy * seg.ny;
 
-    // Normal impulse (rigid spring-damper)
+    // Normal impulse (soft, planted suspension so the bike never bounces backward on smooth curves)
     if (vn < 0) {
       const rCrossN = rx * seg.ny - ry * seg.nx;
-      const effMass = 1 + (rCrossN * rCrossN) / 920;
-      const restitution = vn < -280 ? 0.14 : 0.0;
+      const effMass = 1 + (rCrossN * rCrossN) / 1080;
+      const restitution = vn < -380 ? 0.08 : 0.0;
       const j = (-(1 + restitution) * vn) / effMass;
       this.vx += j * seg.nx;
       this.vy += j * seg.ny;
-      this.omega += (rCrossN * j) / 920;
+      this.omega += (rCrossN * j) / 1080;
     }
 
-    // Tangential drive & friction
+    // Tangential drive & friction (strong, smooth forward power on hills & loops)
     const vt = vwx * seg.tx + vwy * seg.ty;
-    const accelForce = isRear ? 980 : 320;
+    const accelForce = isRear ? 1220 : 560;
     if (input.gas) {
-      if (vt < 790) {
+      if (vt < 830) {
         this.vx += seg.tx * accelForce * dt;
         this.vy += seg.ty * accelForce * dt;
       }
     } else if (input.brake) {
       if (vt > 20) {
-        this.vx -= seg.tx * 720 * dt;
-        this.vy -= seg.ty * 720 * dt;
-      } else if (vt > -240 && isRear) {
-        this.vx -= seg.tx * 420 * dt;
-        this.vy -= seg.ty * 420 * dt;
+        this.vx -= seg.tx * 780 * dt;
+        this.vy -= seg.ty * 780 * dt;
+      } else if (vt > -260 && isRear) {
+        this.vx -= seg.tx * 460 * dt;
+        this.vy -= seg.ty * 460 * dt;
       }
     } else {
       // Gentle rolling drag
-      this.vx -= seg.tx * vt * 0.45 * dt;
-      this.vy -= seg.ty * vt * 0.45 * dt;
+      this.vx -= seg.tx * vt * 0.35 * dt;
+      this.vy -= seg.ty * vt * 0.35 * dt;
     }
 
     return seg;

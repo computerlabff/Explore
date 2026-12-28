@@ -88,7 +88,7 @@ export function LeaderboardModal({
                   : 'bg-black/25 text-[#E5C9B0] hover:text-white hover:bg-white/10'
               }`}
             >
-              {t.index}. {t.name}
+              {t.name}
             </button>
           ))}
         </div>
